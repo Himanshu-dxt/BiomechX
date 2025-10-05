@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiomechX | Space Biology Knowledge Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at center, #0a0a2a 0%, #000 70%);
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .solar-system {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .sun {
+            position: absolute;
+            top: 15%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ff9900, #ff3300, #ff0000);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #ff3300, 0 0 120px #ff9900;
+            animation: pulseSun 3s infinite alternate;
+            z-index: 3;
+        }
+
+        @keyframes pulseSun {
+            0% { transform: scale(1); box-shadow: 0 0 60px #ff3300, 0 0 120px #ff9900; }
+            100% { transform: scale(1.2); box-shadow: 0 0 80px #ff3300, 0 0 150px #ff9900; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .mercury { 
+            width: 16px; 
+            height: 16px; 
+            background: linear-gradient(45deg, #a6a6a6, #8a8a8a);
+            top: 25%; 
+            left: 15%; 
+            animation: orbitPlanet 20s infinite linear;
+        }
+       
+        .venus { 
+            width: 24px; 
+            height: 24px; 
+            background: linear-gradient(45deg, #e6b87e, #d4a76a);
+            top: 30%; 
+            left: 20%; 
+            animation: orbitPlanet 30s infinite linear;
+        }
+       
+        .earth { 
+            width: 28px; 
+            height: 28px; 
+            background: linear-gradient(45deg, #6b93d6, #4a7bc8);
+            top: 35%; 
+            left: 25%; 
+            animation: orbitPlanet 40s infinite linear;
+        }
+       
+        .mars { 
+            width: 20px; 
+            height: 20px; 
+            background: linear-gradient(45deg, #c1440e, #a8380c);
+            top: 40%; 
+            left: 30%; 
+            animation: orbitPlanet 50s infinite linear;
+        }
+
+        @keyframes orbitPlanet {
+            0% { transform: translate(-50%, -50%) rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            margin: 0 auto;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            background: linear-gradient(90deg, #0ef, #8a2be2, #ff00ff, #0ef);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 238, 255, 0.7);
+            animation: logoGlow 4s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { text-shadow: 0 0 20px rgba(0, 238, 255, 0.7), 0 0 40px rgba(138, 43, 226, 0.3); }
+            100% { text-shadow: 0 0 30px rgba(0, 238, 255, 0.9), 0 0 60px rgba(138, 43, 226, 0.5), 0 0 80px rgba(255, 0, 255, 0.3); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-link {
+            color: #0ef;
+            text-decoration: none;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .nav-link:hover {
+            color: #ff00ff;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0ef, #ff00ff);
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 238, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #0ef, #8a2be2, #ff00ff, #0ef);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(0, 238, 255, 0.7);
+            animation: titleGlow 3s infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 30px rgba(0, 238, 255, 0.7), 0 0 60px rgba(138, 43, 226, 0.4); }
+            100% { text-shadow: 0 0 40px rgba(0, 238, 255, 0.9), 0 0 80px rgba(138, 43, 226, 0.6), 0 0 100px rgba(255, 0, 255, 0.4); }
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: #8a2be2;
+            margin-bottom: 50px;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: transparent;
+            border: 2px solid #0ef;
+            color: #0ef;
+            padding: 20px 60px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(45deg, rgba(0, 238, 255, 0.1), rgba(138, 43, 226, 0.1));
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            box-shadow: 0 0 20px rgba(0, 238, 255, 0.3);
+        }
+
+        .cta-button.primary::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #0ef, #8a2be2, #ff00ff, #0ef);
+            border-radius: 50px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-button.secondary {
+            border: 2px solid #8a2be2;
+            color: #8a2be2;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 238, 255, 0.4);
+        }
+
+        .cta-button.primary:hover {
+            box-shadow: 0 10px 40px rgba(0, 238, 255, 0.6);
+        }
+
+        .challenge-info {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .info-card {
+            background: rgba(10, 10, 42, 0.6);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(0, 238, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 238, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            border-color: rgba(0, 238, 255, 0.7);
+            box-shadow: 0 15px 40px rgba(0, 238, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: #0ef;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 238, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title::before {
+            content: '✦';
+            color: #ff00ff;
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            color: #b19cd9;
+            font-family: 'Exo 2', sans-serif;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .card-list {
+            list-style-type: none;
+            margin-top: 20px;
+        }
+
+        .card-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card-list li:hover {
+            color: #0ef;
+            transform: translateX(5px);
+        }
+
+        .card-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #ff00ff;
+            transition: all 0.3s ease;
+        }
+
+        .card-list li:hover::before {
+            color: #0ef;
+            transform: scale(1.3);
+        }
+
+        .features {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .feature {
+            background: rgba(10, 10, 42, 0.6);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 238, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 238, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .feature:hover::before {
+            left: 100%;
+        }
+
+        .feature:hover {
+            border-color: rgba(0, 238, 255, 0.7);
+            box-shadow: 0 15px 40px rgba(0, 238, 255, 0.2);
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: #0ef;
+            text-shadow: 0 0 20px rgba(0, 238, 255, 0.7);
+            display: inline-block;
+            transition: all 0.4s ease;
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: #ff00ff;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            color: #0ef;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 238, 255, 0.7);
+        }
+
+        .feature-description {
+            color: #b19cd9;
+            font-family: 'Exo 2', sans-serif;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(0, 238, 255, 0.7);
+            border-radius: 50%;
+            animation: float 25s infinite linear;
+            box-shadow: 0 0 10px rgba(0, 238, 255, 0.7);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-40px) translateX(20px) rotate(90deg); }
+            50% { transform: translateY(0) translateX(40px) rotate(180deg); }
+            75% { transform: translateY(40px) translateX(20px) rotate(270deg); }
+            100% { transform: translateY(0) translateX(0) rotate(360deg); }
+        }
+
+        .scan-line {
+            position: fixed;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0ef, #ff00ff, #0ef, transparent);
+            top: 0;
+            left: 0;
+            animation: scan 5s linear infinite;
+            z-index: 4;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 238, 255, 0.3);
+            color: #8a2be2;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        /* Improved Removable Badge */
+        .event-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 10, 42, 0.95);
+            border: 1px solid rgba(0, 238, 255, 0.6);
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 25px rgba(0, 238, 255, 0.4);
+            animation: badgeFloat 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            max-width: 200px;
+        }
+
+        .event-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 30px rgba(0, 238, 255, 0.6);
+        }
+
+        .event-badge.hidden {
+            opacity: 0;
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .badge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .event-title {
+            color: #0ef;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ff00ff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 0, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .event-year {
+            color: #ff00ff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+            margin: 0;
+        }
+
+        .badge-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 10, 42, 0.9);
+            border: 1px solid rgba(0, 238, 255, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0ef;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-toggle:hover {
+            background: rgba(0, 238, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 238, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+                letter-spacing: 6px;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .challenge-info, .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .event-badge {
+                top: 10px;
+                right: 10px;
+                max-width: 180px;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="solar-system">
+        <div class="sun"></div>
+        <div class="planet mercury"></div>
+        <div class="planet venus"></div>
+        <div class="planet earth"></div>
+        <div class="planet mars"></div>
+    </div>
+    
+    <div class="floating-elements" id="floatingElements"></div>
+    <div class="scan-line"></div>
+    
+    <!-- Improved Removable Badge -->
+    <div class="event-badge" id="eventBadge">
+        <div class="badge-header">
+            <h3 class="event-title">NASA Space Apps Challenge</h3>
+            <button class="close-btn" id="closeBadge">×</button>
+        </div>
+        <div class="event-year">2025</div>
+    </div>
+
+    <!-- Toggle to show badge again -->
+    <div class="badge-toggle" id="badgeToggle" style="display: none;">
+        🚀
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">BIOMECHX</div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Publications</a>
+                <a href="#" class="nav-link">Resources</a>
+                <a href="#" class="nav-link">About</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1 class="hero-title">Space Biology Knowledge Engine</h1>
+            <p class="hero-subtitle">Unlocking NASA's Biological Research for Future Space Exploration</p>
+            <div class="cta-container">
+                <button class="cta-button primary">Explore Dashboard</button>
+                <button class="cta-button secondary" onclick="window.location.href='ard.html'">Celestial Analytics</button>
+            </div>
+        </section>
+
+        <section class="challenge-info">
+            <div class="info-card">
+                <h3 class="card-title">Event</h3>
+                <p class="card-content">2025 NASA Space Apps Challenge</p>
+            </div>
+            <div class="info-card">
+                <h3 class="card-title">Difficulty</h3>
+                <ul class="card-list card-content">
+                    <li>Beginner/Youth</li>
+                    <li>Intermediate</li>
+                    <li>Advanced</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3 class="card-title">Subjects</h3>
+                <ul class="card-list card-content">
+                    <li>Artificial Intelligence & Machine Learning</li>
+                    <li>Data Management</li>
+                    <li>Education</li>
+                    <li>Flora & Fauna</li>
+                    <li>Software</li>
+                    <li>Writing & Communications</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🔬</div>
+                <h3 class="feature-title">AI-Powered Analysis</h3>
+                <p class="feature-description">Leverage artificial intelligence to summarize and extract insights from 608 NASA bioscience publications.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Interactive Dashboard</h3>
+                <p class="feature-description">Explore research impacts and results through an intuitive, dynamic interface with real-time data visualization.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌌</div>
+                <h3 class="feature-title">Celestial Analytics</h3>
+                <p class="feature-description">Advanced cosmic data processing that analyzes biological responses to space environments across different celestial bodies and mission parameters.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">Knowledge Discovery</h3>
+                <p class="feature-description">Identify scientific progress, knowledge gaps, and actionable insights for mission planning.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>NASA Space Apps Challenge 2025 | Space Biology Knowledge Engine</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create stars for background
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 400; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = `${Math.random() * 5}px`;
+            star.style.height = star.style.width;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 20}s`;
+            particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create floating elements
+        const floatingElements = document.getElementById('floatingElements');
+        for (let i = 0; i < 25; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.top = `${Math.random() * 100}%`;
+            element.style.width = `${Math.random() * 12 + 8}px`;
+            element.style.height = element.style.width;
+            element.style.animationDelay = `${Math.random() * 25}s`;
+            element.style.animationDuration = `${Math.random() * 20 + 20}s`;
+            floatingElements.appendChild(element);
+        }
+
+        // Badge functionality
+        const eventBadge = document.getElementById('eventBadge');
+        const closeBadge = document.getElementById('closeBadge');
+        const badgeToggle = document.getElementById('badgeToggle');
+
+        closeBadge.addEventListener('click', () => {
+            eventBadge.classList.add('hidden');
+            setTimeout(() => {
+                badgeToggle.style.display = 'flex';
+            }, 300);
+        });
+
+        badgeToggle.addEventListener('click', () => {
+            badgeToggle.style.display = 'none';
+            eventBadge.classList.remove('hidden');
+        });
+
+        // CTA button interactions
+        const ctaButtons = document.querySelectorAll('.cta-button');
+        ctaButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (button.classList.contains('primary')) {
+                    alert('Opening Interactive Dashboard with NASA bioscience data visualization and exploration tools.');
+                }
+                // Celestial Analytics button now navigates to ard.html automatically
+            });
+        });
+
+        // Add scroll animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and features
+        document.querySelectorAll('.info-card, .feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
